@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darren｜PHP 全端接案</title>
+<meta name="description" content="十年以上 PHP 開發經驗，專精 Laravel / CakePHP，提供 SaaS 後台、預約 POS、電商金流、遊戲後端 API 等客製化系統開發。">
+<link rel="canonical" href="https://darren.jengi.tw/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://darren.jengi.tw/">
+<meta property="og:site_name" content="Darren｜PHP 全端接案">
+<meta property="og:title" content="Darren｜PHP 全端接案">
+<meta property="og:description" content="十年以上 PHP 開發經驗，專精 Laravel / CakePHP，提供 SaaS 後台、預約 POS、電商金流、遊戲後端 API 等客製化系統開發。">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Darren","url":"https://darren.jengi.tw/","jobTitle":"PHP 全端工程師","email":"mailto:boy0039@gmail.com","knowsAbout":["PHP","Laravel","CakePHP","Vue","MySQL","金流串接"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1c1b19; --muted:#625f57;
+  --line:#dedad0; --accent:#4f5bd5; --accent-ink:#ffffff; --accent-soft:#e6e8fb; --warm:#d9772b;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121316; --surface:#1b1c21; --surface-2:#23252c; --text:#ecebe7; --muted:#a3a19a;
+    --line:#2f313a; --accent:#8b93ff; --accent-ink:#121316; --accent-soft:#272a45; --warm:#f0a35e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121316; --surface:#1b1c21; --surface-2:#23252c; --text:#ecebe7; --muted:#a3a19a;
+  --line:#2f313a; --accent:#8b93ff; --accent-ink:#121316; --accent-soft:#272a45; --warm:#f0a35e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-weight:900;letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--accent)}
+nav.links{display:none;gap:24px;font-size:15px}
+nav.links a{text-decoration:none;color:var(--muted)}
+nav.links a:hover{color:var(--text)}
+@media(min-width:820px){nav.links{display:flex}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:var(--line);background:var(--surface)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:16px}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:0 0 20px;font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:640px;margin:0 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:32px;font-weight:900;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:36px;max-width:680px}
+.sec-head .k{font-size:13px;font-weight:700;color:var(--warm);letter-spacing:.12em}
+.sec-head h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px;line-height:1.3}
+.sec-head p{color:var(--muted);margin:0}
+
+/* services */
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.svc .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+.svc h3{margin:0 0 6px;font-size:19px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+
+/* skills */
+.skill-group h3{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);white-space:nowrap}
+.tag.hl{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj .cat{font-size:12px;font-weight:700;color:var(--warm);letter-spacing:.08em}
+.proj h3{margin:2px 0 0;font-size:20px;line-height:1.4}
+.proj .yr{font-size:13px;color:var(--muted);white-space:nowrap}
+.proj p{margin:0;color:var(--muted);font-size:15px}
+.proj ul{margin:0;padding-left:20px;font-size:15px}
+.proj ul li{margin:2px 0}
+.proj .tags{margin-top:auto;padding-top:6px}
+.proj.feature{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+@media(min-width:960px){.proj.feature{grid-column:span 2}}
+.metric{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.metric b{color:var(--text);font-size:18px;margin-right:4px}
+
+/* timeline */
+.tl{position:relative;padding-left:28px;max-width:760px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:28px}
+.tl-item:before{content:"";position:absolute;left:-26px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl-item .y{font-weight:700;color:var(--accent);font-size:14px}
+.tl-item h4{margin:2px 0 4px;font-size:17px}
+.tl-item p{margin:0;color:var(--muted);font-size:15px}
+
+/* process */
+.steps{counter-reset:s}
+.step{position:relative}
+.step .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:500}
+.step h3{margin:4px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{background:var(--text);color:var(--bg);border-radius:24px;padding:40px 24px;text-align:center}
+@media(min-width:720px){.contact{padding:56px}}
+.contact h2{margin:0 0 10px;font-size:clamp(26px,4vw,36px)}
+.contact p{margin:0 auto 28px;max-width:560px;opacity:.75}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.contact .btn.primary{background:var(--bg);color:var(--text)}
+footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Darren<span>.</span></a>
+    <nav class="links">
+      <a href="#services">服務項目</a>
+      <a href="#work">作品案例</a>
+      <a href="#skills">技術能力</a>
+      <a href="#process">合作流程</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="theme-toggle" id="themeBtn" aria-label="切換深淺色">◐</button>
+      <a class="btn primary sm" href="#contact">洽談專案</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">PHP 全端工程師 · 接受外包委託</span>
+      <h1>把你的營運流程，<br>做成<em>真正好用</em>的系統。</h1>
+      <p class="lead">從 2014 年寫第一個購物車至今，我用 Laravel 與 CakePHP 打造過美業 SaaS、門市預約 POS、派工系統、會員帳務、手機遊戲後端等二十多套正式上線的系統。熟悉台灣在地金流、電子發票、簡訊與 LINE 串接，能從需求訪談一路做到上線維運。</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">免費需求諮詢 →</a>
+        <a class="btn ghost" href="#work">看作品案例</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10+ 年</b><span>PHP 開發經驗</span></div>
+        <div class="stat"><b>20+</b><span>正式上線專案</span></div>
+        <div class="stat"><b>10+</b><span>金流／物流串接</span></div>
+        <div class="stat"><b>700+</b><span>單一系統控制器規模</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">SERVICES</div>
+        <h2>我可以幫你做什麼</h2>
+        <p>不只寫程式，更協助你把業務規則整理清楚，做出能長期維護、能隨生意成長的系統。</p>
+      </div>
+      <div class="grid c3">
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>客製化管理後台</h3>
+          <p>會員、訂單、庫存、報表、權限角色、多分店管理，Excel 匯入匯出一應俱全。</p>
+        </div>
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <h3>預約／POS／排班系統</h3>
+          <p>線上預約、儲值與票券、員工排班、業績抽成與薪資計算，適合美業、汽車美容、寵物等門市。</p>
+        </div>
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+          <h3>電商與金流串接</h3>
+          <p>綠界、藍新、LINE Pay、TapPay、MyPay 等金流，超商物流、電子發票、定期定額扣款。</p>
+        </div>
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
+          <h3>App／遊戲後端 API</h3>
+          <p>RESTful API、JWT 驗證、自動產生 API 文件，支援 Unity、Vue、Flutter 等前端或 App。</p>
+        </div>
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>第三方服務整合</h3>
+          <p>LINE 登入與推播、Google 登入／日曆／商家、簡訊、Slack 通知、AWS S3／SQS、即時推播。</p>
+        </div>
+        <div class="card svc">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
+          <h3>舊系統維護與升級</h3>
+          <p>接手既有 PHP 專案除錯、加功能、效能優化，或從舊版框架逐步翻新到 PHP 8／Laravel 最新版。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">SELECTED WORK</div>
+        <h2>作品案例</h2>
+        <p>以下皆為實際上線的商業專案。因保密協議，部分以系統類型描述，可於洽談時提供展示。</p>
+      </div>
+      <div class="filters" role="toolbar" aria-label="篩選作品">
+        <button aria-pressed="true" data-f="all">全部</button>
+        <button aria-pressed="false" data-f="saas">SaaS／後台</button>
+        <button aria-pressed="false" data-f="commerce">電商金流</button>
+        <button aria-pressed="false" data-f="api">API／遊戲</button>
+        <button aria-pressed="false" data-f="tool">工具／其他</button>
+      </div>
+      <div class="grid c3" id="projGrid">
+
+        <article class="card proj feature" data-c="saas commerce">
+          <div class="top"><div><div class="cat">美業 SaaS 平台</div><h3>美髮美容產業雲端管理平台（多品牌）</h3></div><span class="yr">長期維護</span></div>
+          <p>服務全台美髮沙龍與美容門市的大型 SaaS，同一套核心延伸出多個品牌站台與商城，我負責功能開發、金流串接與日常維運。</p>
+          <ul>
+            <li>線上預約、候位、設計師排班、Google 商家預約整合</li>
+            <li>串接綠界、藍新、LINE Pay、TapPay、MyPay、PayEasy、中信等金流與電子發票</li>
+            <li>店家聊天室、看板、行動報表、AI 行銷文案與營運分析報告</li>
+            <li>超商物流、短網址、QR Code、PDF 收據與熱感印表機出單</li>
+          </ul>
+          <div class="metric"><span><b>700+</b>控制器</span><span><b>4</b>個品牌站台</span><span><b>10+</b>金流物流</span></div>
+          <div class="tags"><span class="tag hl">CakePHP 3</span><span class="tag">MySQL</span><span class="tag">AWS SQS</span><span class="tag">Pusher</span><span class="tag">Redis</span><span class="tag">Sentry</span></div>
+        </article>
+
+        <article class="card proj" data-c="saas">
+          <div class="top"><div><div class="cat">門市營運 SaaS</div><h3>多產業門市預約 POS 系統</h3></div><span class="yr">2023–2025</span></div>
+          <p>為美業、汽車美容、寵物店設計的多租戶門市系統，含平台總後台、店家後台與顧客端。</p>
+          <ul>
+            <li>預約、儲值金、套票與優惠券</li>
+            <li>員工排班、請假、出勤與階梯式業績抽成薪資</li>
+            <li>商品進銷存、廠商與盤點、Excel 批次匯入</li>
+            <li>簡訊驗證與預約通知、營收財務報表</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel 10</span><span class="tag">JWT</span><span class="tag">Pusher</span><span class="tag">S3</span><span class="tag">Scramble API 文件</span></div>
+        </article>
+
+        <article class="card proj" data-c="api">
+          <div class="top"><div><div class="cat">手機遊戲後端</div><h3>多人派對手遊 API 與營運後台</h3></div><span class="yr">2024–2026</span></div>
+          <p>為 Unity 手遊打造的完整後端：帳號、角色養成、轉蛋、商城、活動與營運管理。</p>
+          <ul>
+            <li>轉蛋機率、裝備強化、天賦、關卡與星級挑戰</li>
+            <li>排行榜、信箱獎勵、任務、月卡、兌換碼</li>
+            <li>綠界／藍新儲值、首儲紀錄、Photon 多人連線驗證</li>
+            <li>企劃數值表匯入、玩家檢舉與黑名單管理</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel 10</span><span class="tag">JWT</span><span class="tag">Excel 匯入</span><span class="tag">Google API</span><span class="tag">S3</span></div>
+        </article>
+
+        <article class="card proj" data-c="saas">
+          <div class="top"><div><div class="cat">現場服務</div><h3>工程派工與工單管理系統</h3></div><span class="yr">2024</span></div>
+          <p>管理維修／安裝工單從匯入、派工、到府打卡、完工簽收到開立發票的完整流程。</p>
+          <ul>
+            <li>多格式工單批次匯入、服務項目計價</li>
+            <li>技師打卡、完工照片與客戶簽收單上傳</li>
+            <li>客戶資料異動審核、簡訊通知、報表統計</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel 10</span><span class="tag">PhpSpreadsheet</span><span class="tag">S3</span></div>
+        </article>
+
+        <article class="card proj" data-c="commerce">
+          <div class="top"><div><div class="cat">健康電商</div><h3>健康問卷推薦電商平台</h3></div><span class="yr">2022–2026</span></div>
+          <p>使用者填寫健康問卷後，系統依答案推薦合適商品，並由專家與專欄內容導購；同架構已複製給多個品牌。</p>
+          <ul>
+            <li>可版本化的問卷引擎與推薦規則</li>
+            <li>商品、品牌、優惠券、綠界金流訂單</li>
+            <li>專家／專欄文章、FAQ、IoT 數據與報表匯出</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel 8</span><span class="tag">ECPay</span><span class="tag">Laravel Excel</span><span class="tag">Vue 前台</span></div>
+        </article>
+
+        <article class="card proj" data-c="saas">
+          <div class="top"><div><div class="cat">會員帳務</div><h3>會員組織與自動扣款帳務系統</h3></div><span class="yr">長期維護</span></div>
+          <p>持續維運多年的會員制企業核心系統，處理會員組織、業績獎金與每月應收帳款。</p>
+          <ul>
+            <li>會員推薦組織、業績與獎金結算</li>
+            <li>銀行自動扣款檔產生與回饋檔對帳</li>
+            <li>三竹簡訊、Email 通知、PDF 帳單與條碼</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel</span><span class="tag">TCPDF</span><span class="tag">FTP 批次</span><span class="tag">簡訊 API</span></div>
+        </article>
+
+        <article class="card proj" data-c="saas">
+          <div class="top"><div><div class="cat">自有產品</div><h3>開工｜小公司官網＋員工出勤</h3></div><span class="yr">2026</span></div>
+          <p>為小型公司設計的一站式服務：一鍵生成公司官網，同時管理員工出勤與收支記帳。</p>
+          <ul>
+            <li>多租戶公司官網與服務頁面編輯</li>
+            <li>員工邀請、權限群組、打卡出勤</li>
+            <li>收支記帳、分類與常用項目、Google 登入</li>
+          </ul>
+          <div class="tags"><span class="tag hl">Laravel 13</span><span class="tag">PHP 8.3</span><span class="tag">Vue 3</span><span class="tag">Tailwind</span><span class="tag">Vite</span></div>
+        </article>
+
+        <article class="card proj" data-c="commerce">
+          <div class="top"><div><div class="cat">活動網站</div><h3>遊戲事前預約與序號兌換網</h3></div><span class="yr">2025</span></div>
+          <p>新遊戲上市前的預約登記活動頁，搭配序號產生與禮包兌換機制。</p>
+          <div class="tags"><span class="tag hl">Laravel 10</span><span class="tag">Sanctum</span></div>
+        </article>
+
+        <article class="card proj" data-c="tool">
+          <div class="top"><div><div class="cat">數據分析</div><h3>號碼統計分析與排程系統</h3></div><span class="yr">2024–2026</span></div>
+          <p>大量歷史資料的排程統計、規則篩選與視覺化報表，並嘗試導入機器學習模型。</p>
+          <div class="tags"><span class="tag hl">原生 PHP</span><span class="tag">php-ml</span><span class="tag">Cron</span><span class="tag">Vue</span></div>
+        </article>
+
+        <article class="card proj" data-c="commerce tool">
+          <div class="top"><div><div class="cat">起點</div><h3>購物網站與後台管理</h3></div><span class="yr">2014</span></div>
+          <p>早期以原生 PHP 開發的購物車網站，含會員、購物車、商品管理與 CKEditor 內容後台。</p>
+          <div class="tags"><span class="tag hl">原生 PHP</span><span class="tag">MySQL</span><span class="tag">jQuery</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">TECH STACK</div>
+        <h2>技術能力</h2>
+        <p>以 PHP 為核心，橫跨新舊框架；同時能處理前端、資料庫與雲端部署。</p>
+      </div>
+      <div class="grid c2">
+        <div class="card skill-group"><h3>後端</h3><div class="tags">
+          <span class="tag hl">PHP 5.6 → 8.3</span><span class="tag hl">Laravel 5 → 13</span><span class="tag hl">CakePHP 3</span><span class="tag">原生 PHP</span><span class="tag">RESTful API</span><span class="tag">JWT／Sanctum</span><span class="tag">Queue／Cron</span><span class="tag">Composer</span></div></div>
+        <div class="card skill-group"><h3>前端</h3><div class="tags">
+          <span class="tag">Vue 3</span><span class="tag">Nuxt</span><span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">Vite</span><span class="tag">jQuery</span><span class="tag">Blade</span><span class="tag">Astro</span></div></div>
+        <div class="card skill-group"><h3>金流・物流・發票</h3><div class="tags">
+          <span class="tag hl">綠界 ECPay</span><span class="tag hl">藍新 NewebPay</span><span class="tag">LINE Pay</span><span class="tag">TapPay</span><span class="tag">MyPay</span><span class="tag">PayEasy</span><span class="tag">中國信託</span><span class="tag">超商物流</span><span class="tag">電子發票</span></div></div>
+        <div class="card skill-group"><h3>雲端與整合</h3><div class="tags">
+          <span class="tag">MySQL／MariaDB</span><span class="tag">Redis</span><span class="tag">AWS S3／SQS</span><span class="tag">Linode／VPS</span><span class="tag">Pusher</span><span class="tag">Google API</span><span class="tag">LINE</span><span class="tag">Facebook／Instagram</span><span class="tag">Slack</span><span class="tag">Sentry</span><span class="tag">Git</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">JOURNEY</div>
+        <h2>經歷軌跡</h2>
+      </div>
+      <div class="tl">
+        <div class="tl-item"><div class="y">2014</div><h4>原生 PHP 起步</h4><p>開發購物網站與內容後台，打下 PHP／MySQL 基礎。</p></div>
+        <div class="tl-item"><div class="y">2016 起</div><h4>企業會員與帳務系統</h4><p>以 Laravel 建置並長期維運會員組織、獎金與銀行自動扣款系統。</p></div>
+        <div class="tl-item"><div class="y">長期</div><h4>大型美業 SaaS</h4><p>參與 CakePHP 多品牌平台開發，累積大量金流、預約與第三方整合經驗。</p></div>
+        <div class="tl-item"><div class="y">2022</div><h4>健康電商平台</h4><p>Laravel 8 問卷推薦電商，並複製為多品牌版本。</p></div>
+        <div class="tl-item"><div class="y">2023–2025</div><h4>門市 POS、派工、遊戲後端</h4><p>Laravel 10 多租戶 SaaS、工程派工系統、Unity 手遊後端 API。</p></div>
+        <div class="tl-item"><div class="y">2026</div><h4>自有產品「開工」</h4><p>Laravel 13 + Vue 3，為小公司打造官網與出勤一站式服務。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">HOW WE WORK</div>
+        <h2>合作流程</h2>
+        <p>透明的報價與里程碑，每個階段都有可以實際操作的成果。</p>
+      </div>
+      <div class="grid c2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <div class="card step"><div class="n">01</div><h3>需求訪談</h3><p>免費線上會議，了解你的業務流程與痛點。</p></div>
+        <div class="card step"><div class="n">02</div><h3>規劃與報價</h3><p>整理功能清單、時程與分期報價，確認後簽約。</p></div>
+        <div class="card step"><div class="n">03</div><h3>開發與驗收</h3><p>依里程碑交付測試站，邊做邊調整，確保符合需求。</p></div>
+        <div class="card step"><div class="n">04</div><h3>上線與維護</h3><p>協助部署主機與網域，提供保固期與後續維護方案。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-top:none">
+    <div class="wrap">
+      <div class="contact">
+        <h2>有系統想做？聊聊吧。</h2>
+        <p>不論是全新開發、舊系統接手，或只是想評估可行性，都歡迎來信，通常一個工作天內回覆。</p>
+        <div class="row">
+          <a class="btn primary" href="mailto:boy0039@gmail.com">✉ boy0039@gmail.com</a>
+          <a class="btn ghost" href="https://line.me/ti/p/~boy0039" target="_blank" rel="noopener">LINE ID：boy0039</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Darren · PHP 全端接案</div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+// theme
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  try { var s = localStorage.getItem('theme'); if (s) root.setAttribute('data-theme', s); } catch(e){}
+  btn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+})();
+// filters
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var f = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('#projGrid .proj').forEach(function(p){
+      p.classList.toggle('hidden', f !== 'all' && p.dataset.c.split(' ').indexOf(f) < 0);
+    });
+  });
+});
+</script>
+</body>
+</html>
