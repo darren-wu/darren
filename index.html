@@ -63,6 +63,13 @@ nav.links{display:none;gap:24px;font-size:15px}
 nav.links a{text-decoration:none;color:var(--muted)}
 nav.links a:hover{color:var(--text)}
 @media(min-width:820px){nav.links{display:flex}}
+nav.mlinks{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.mlinks::-webkit-scrollbar{display:none}
+nav.mlinks a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.mlinks a:active,nav.mlinks a:hover{color:var(--text);border-color:var(--accent)}
+@media(min-width:820px){nav.mlinks{display:none}}
+html{scroll-padding-top:110px}
+@media(min-width:820px){html{scroll-padding-top:72px}}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border-color:var(--line);background:var(--surface)}
@@ -219,11 +226,11 @@ html.js .reveal.in{opacity:1;transform:none}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Darren <span>琰晨工作室</span></a>
-    <nav class="links">
+    <nav class="links" aria-label="主選單">
       <a href="#services">服務項目</a>
+      <a href="#pricing">報價參考</a>
       <a href="#ai">AI 開發</a>
       <a href="#work">代表案例</a>
-      <a href="#pricing">報價參考</a>
       <a href="#faq">常見問題</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
@@ -231,6 +238,13 @@ html.js .reveal.in{opacity:1;transform:none}
       <a class="btn primary sm" href="#contact">洽談專案</a>
     </div>
   </div>
+  <nav class="mlinks" aria-label="快速選單">
+    <a href="#services">服務項目</a>
+    <a href="#pricing">報價參考</a>
+    <a href="#ai">AI 開發</a>
+    <a href="#work">代表案例</a>
+    <a href="#faq">常見問題</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -291,6 +305,46 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
           <h3>舊系統維護與升級</h3>
           <p>接手既有 PHP 專案除錯、加功能、效能優化與資安修補，或逐步翻新到新版 PHP 與 Laravel。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">PRICING</div>
+        <h2>報價參考</h2>
+        <p>以下為起始價格，實際費用依功能範圍評估。需求諮詢與報價皆免費。</p>
+      </div>
+      <div class="price-grid">
+        <div class="card price">
+          <h3>形象官網</h3>
+          <div class="amt">NT$ <b>5,000</b> 起</div>
+          <ul>
+            <li>響應式設計，手機電腦皆適用</li>
+            <li>公司介紹、服務／產品、聯絡資訊</li>
+          </ul>
+        </div>
+        <div class="card price hl">
+          <span class="badge">最常委託</span>
+          <h3>企業管理系統／客製後台</h3>
+          <div class="amt">NT$ <b>50,000</b> 起</div>
+          <ul>
+            <li>進銷存、訂單、派工、會員、人事報表</li>
+            <li>金流、發票、簡訊、LINE 串接</li>
+            <li>依里程碑分期付款</li>
+          </ul>
+        </div>
+        <div class="card price">
+          <h3>系統維護</h3>
+          <div class="amt">NT$ <b>500</b> 起／月</div>
+          <ul>
+            <li>主機、網域與 SSL 管理</li>
+            <li>定期備份與安全更新</li>
+            <li>小幅內容與功能調整</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -451,46 +505,6 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="tl-item"><div class="y">長期</div><h4>大型美業 SaaS</h4><p>參與 CakePHP 多品牌平台開發，累積大量金流、預約與第三方整合經驗。</p></div>
         <div class="tl-item"><div class="y">2022–2024</div><h4>健康電商與電商工具</h4><p>精準營養問卷推薦電商、電商驗貨出貨系統、直銷會員後台、傳單派送 API。</p></div>
         <div class="tl-item"><div class="y">2023–至今</div><h4>門市 POS、派工、遊戲後端</h4><p>Laravel 多租戶 SaaS、工程派工系統、Unity 手遊後端 API。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="k">PRICING</div>
-        <h2>報價參考</h2>
-        <p>以下為起始價格，實際費用依功能範圍評估。需求諮詢與報價皆免費。</p>
-      </div>
-      <div class="price-grid">
-        <div class="card price">
-          <h3>形象官網</h3>
-          <div class="amt">NT$ <b>5,000</b> 起</div>
-          <ul>
-            <li>響應式設計，手機電腦皆適用</li>
-            <li>公司介紹、服務／產品、聯絡資訊</li>
-          </ul>
-        </div>
-        <div class="card price hl">
-          <span class="badge">最常委託</span>
-          <h3>企業管理系統／客製後台</h3>
-          <div class="amt">NT$ <b>50,000</b> 起</div>
-          <ul>
-            <li>進銷存、訂單、派工、會員、人事報表</li>
-            <li>金流、發票、簡訊、LINE 串接</li>
-            <li>依里程碑分期付款</li>
-          </ul>
-        </div>
-        <div class="card price">
-          <h3>系統維護</h3>
-          <div class="amt">NT$ <b>500</b> 起／月</div>
-          <ul>
-            <li>主機、網域與 SSL 管理</li>
-            <li>定期備份與安全更新</li>
-            <li>小幅內容與功能調整</li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
