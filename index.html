@@ -149,6 +149,13 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
 .hidden{display:none!important}
 
+/* ai */
+.ai-box{background:linear-gradient(135deg,var(--accent-soft),transparent 70%);border:1px solid var(--line);border-radius:24px;padding:32px 20px}
+@media(min-width:720px){.ai-box{padding:48px}}
+.ai-pt .n{font-size:13px;color:var(--accent)}
+.ai-pt h3{margin:4px 0 6px;font-size:18px}
+.ai-pt p{margin:0;color:var(--muted);font-size:15px}
+
 /* case studies */
 .cases{display:grid;gap:20px;grid-template-columns:1fr}
 @media(min-width:900px){.cases{grid-template-columns:repeat(2,1fr)}}
@@ -214,6 +221,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <a class="brand" href="#top">Darren <span>琰晨工作室</span></a>
     <nav class="links">
       <a href="#services">服務項目</a>
+      <a href="#ai">AI 開發</a>
       <a href="#work">代表案例</a>
       <a href="#pricing">報價參考</a>
       <a href="#faq">常見問題</a>
@@ -283,6 +291,36 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
           <h3>舊系統維護與升級</h3>
           <p>接手既有 PHP 專案除錯、加功能、效能優化與資安修補，或逐步翻新到新版 PHP 與 Laravel。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai">
+    <div class="wrap">
+      <div class="ai-box">
+        <div class="sec-head">
+          <div class="k">AI-POWERED DEVELOPMENT</div>
+          <h2>AI 加速開發，<br>資深經驗把關品質</h2>
+          <p>我在日常開發中導入 Claude、Cursor 等 AI 開發工具，用 AI 快速產出程式架構、頁面與測試，再由我以 15 年的實務經驗逐一審查、調整與驗證。你得到的是 AI 的速度，加上真正懂系統的人負責到底。</p>
+        </div>
+        <div class="grid c3">
+          <div class="card ai-pt">
+            <div class="n mono">01</div>
+            <h3>更快看到成果</h3>
+            <p>原型與測試站能更早交付，需求討論時就能實際操作，邊看邊調整，不必等到最後才發現不對。</p>
+          </div>
+          <div class="card ai-pt">
+            <div class="n mono">02</div>
+            <h3>省下的工時回饋報價</h3>
+            <p>重複性的 CRUD、表單、報表與串接工作交給 AI 加速，節省的時間直接反映在更實惠的報價與更短的時程。</p>
+          </div>
+          <div class="card ai-pt">
+            <div class="n mono">03</div>
+            <h3>品質由人負責</h3>
+            <p>AI 產出的每一段程式都經過我審查與測試；金流、權限、資料安全等關鍵邏輯一律人工把關，維護時也不會變成沒人看得懂的黑盒子。</p>
+          </div>
         </div>
       </div>
     </div>
@@ -486,7 +524,8 @@ html.js .reveal.in{opacity:1;transform:none}
         <details><summary>付款方式怎麼安排？</summary><p>依專案規模分期，通常為簽約訂金、里程碑驗收款與上線尾款，讓你每付一筆都看得到對應的成果。</p></details>
         <details><summary>上線後有保固嗎？</summary><p>有。保固期內非新增功能的程式錯誤免費修正，保固期長度會寫在合約中；保固期後可選擇月維護方案。</p></details>
         <details><summary>只想找人維護既有的舊系統，可以嗎？</summary><p>可以。Laravel、CakePHP 或原生 PHP 都能接手，會先評估程式現況，再提出維護或翻新建議與報價。</p></details>
-        <details><summary>開發大概需要多久？</summary><p>形象官網通常幾週內完成；客製系統依功能多寡約一至數個月。規劃階段會提供明確的時程表與里程碑。</p></details>
+        <details><summary>用 AI 寫的程式可靠嗎？</summary><p>AI 是加速的工具，不是替代。架構設計、需求判斷與程式審查都由我負責，金流、權限與資料安全等關鍵邏輯一律人工撰寫或逐行檢查，並經過測試才交付。原始碼結構清楚，日後由我或其他工程師接手維護都沒問題。</p></details>
+        <details><summary>開發大概需要多久？</summary><p>形象官網通常幾週內完成；客製系統依功能多寡約一至數個月，導入 AI 輔助開發後，多數專案能比傳統方式更早交付。規劃階段會提供明確的時程表與里程碑。</p></details>
         <details><summary>不在同一個城市，可以合作嗎？</summary><p>可以。需求訪談與進度會議都能線上進行，開發期間提供測試站讓你隨時操作確認，全台客戶都能合作。</p></details>
       </div>
     </div>
