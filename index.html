@@ -25,6 +25,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Darren","worksFor":{"@type":"Organization","name":"Darren 琰晨工作室","url":"https://darren.jengi.tw/"},"url":"https://darren.jengi.tw/","jobTitle":"PHP 全端工程師","email":"mailto:boy0039@gmail.com","knowsAbout":["PHP","Laravel","CakePHP","Vue","MySQL","金流串接"]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"系統做好後，原始碼歸誰？","acceptedAnswer":{"@type":"Answer","text":"可依需求選擇「交付原始碼」或「授權使用」兩種方案，兩者報價不同，簽約前會清楚說明。"}},{"@type":"Question","name":"付款方式怎麼安排？","acceptedAnswer":{"@type":"Answer","text":"依專案規模分期，通常為簽約訂金、里程碑驗收款與上線尾款，讓你每付一筆都看得到對應的成果。"}},{"@type":"Question","name":"上線後有保固嗎？","acceptedAnswer":{"@type":"Answer","text":"有。保固期內非新增功能的程式錯誤免費修正，保固期長度會寫在合約中；保固期後可選擇月維護方案。"}},{"@type":"Question","name":"只想找人維護既有的舊系統，可以嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。Laravel、CakePHP 或原生 PHP 都能接手，會先評估程式現況，再提出維護或翻新建議與報價。"}},{"@type":"Question","name":"用 AI 寫的程式可靠嗎？","acceptedAnswer":{"@type":"Answer","text":"AI 是加速的工具，不是替代。架構設計、需求判斷與程式審查都由我負責，金流、權限與資料安全等關鍵邏輯一律人工撰寫或逐行檢查，並經過測試才交付。原始碼結構清楚，日後由我或其他工程師接手維護都沒問題。"}},{"@type":"Question","name":"開發大概需要多久？","acceptedAnswer":{"@type":"Answer","text":"形象官網通常幾週內完成；客製系統依功能多寡約一至數個月，導入 AI 輔助開發後，多數專案能比傳統方式更早交付。規劃階段會提供明確的時程表與里程碑。"}},{"@type":"Question","name":"不在同一個城市，可以合作嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。需求訪談與進度會議都能線上進行，開發期間提供測試站讓你隨時操作確認，全台客戶都能合作。"}}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -215,6 +218,26 @@ details.more[open]>summary:after{content:"－"}
 .faq details[open] summary:after{content:"－"}
 .faq details p{margin:0 0 16px;color:var(--muted);font-size:15px}
 
+/* floating LINE */
+.fab-line{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .25s,transform .25s}
+.fab-line.off{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(min-width:820px){.fab-line{display:none}}
+@media(max-width:819px){footer{padding-bottom:96px}}
+
+/* pricing cta */
+.price-cta{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:18px;background:var(--accent-soft)}
+.price-cta p{margin:0;font-weight:700}
+.price-cta p span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.price-cta .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* mobile fold */
+details.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"＋";color:var(--accent)}
+details.fold[open]>summary{margin-bottom:20px}
+details.fold[open]>summary:after{content:"－"}
+@media(min-width:820px){details.fold>summary{display:none}}
+
 /* reveal */
 html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 html.js .reveal.in{opacity:1;transform:none}
@@ -347,6 +370,13 @@ html.js .reveal.in{opacity:1;transform:none}
           </ul>
         </div>
       </div>
+      <div class="price-cta">
+        <p>不確定預算或需要哪些功能？<span>告訴我你的需求，我會免費幫你估價與規劃。</span></p>
+        <div class="row">
+          <a class="btn primary" href="#contact">免費估價 →</a>
+          <a class="btn ghost" href="https://line.me/ti/p/~boy0039" target="_blank" rel="noopener">LINE 詢問</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -477,6 +507,8 @@ html.js .reveal.in{opacity:1;transform:none}
         <h2>技術能力</h2>
         <p>以 PHP 為核心，橫跨新舊框架；同時能處理前端、資料庫與雲端部署。</p>
       </div>
+      <details class="fold" open>
+      <summary>展開技術清單</summary>
       <div class="grid c2">
         <div class="card skill-group"><h3>後端</h3><div class="tags">
           <span class="tag hl">PHP</span><span class="tag hl">Laravel</span><span class="tag hl">CakePHP</span><span class="tag">原生 PHP</span><span class="tag">RESTful API</span><span class="tag">JWT／Sanctum</span><span class="tag">Queue／Cron</span><span class="tag">Composer</span></div></div>
@@ -487,6 +519,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="card skill-group"><h3>雲端與整合</h3><div class="tags">
           <span class="tag">MySQL／MariaDB</span><span class="tag">Redis</span><span class="tag">AWS S3／SQS</span><span class="tag">Linode／VPS</span><span class="tag">Pusher</span><span class="tag">Google API</span><span class="tag">LINE</span><span class="tag">Facebook／Instagram</span><span class="tag">Slack</span><span class="tag">Sentry</span><span class="tag">Git</span><span class="tag">Node.js</span><span class="tag">弱點掃描修補</span></div></div>
       </div>
+      </details>
     </div>
   </section>
 
@@ -496,7 +529,10 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="sec-head">
         <div class="k">JOURNEY</div>
         <h2>經歷軌跡</h2>
+        <p>2010 年至今，從企業官網、協會帳務到 SaaS 平台的開發歷程。</p>
       </div>
+      <details class="fold" open>
+      <summary>展開完整經歷（7 段）</summary>
       <div class="tl">
         <div class="tl-item"><div class="y">2010</div><h4>企業官網與互助協會系統起步</h4><p>以原生 PHP 開發企業形象官網，並開始建置互助協會會員與銀行代收扣款系統，至今仍在維運。</p></div>
         <div class="tl-item"><div class="y">2012–2015</div><h4>協會、電商與互動網站</h4><p>多個協會會員帳務、購物網站與互動行銷網站；開始導入 MVC 架構。</p></div>
@@ -506,6 +542,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="tl-item"><div class="y">2022–2024</div><h4>健康電商與電商工具</h4><p>精準營養問卷推薦電商、電商驗貨出貨系統、直銷會員後台、傳單派送 API。</p></div>
         <div class="tl-item"><div class="y">2023–至今</div><h4>門市 POS、派工、遊戲後端</h4><p>Laravel 多租戶 SaaS、工程派工系統、Unity 手遊後端 API。</p></div>
       </div>
+      </details>
     </div>
   </section>
 
@@ -564,6 +601,11 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="wrap">© <span id="yr"></span> Darren 琰晨工作室 · PHP 全端接案</div>
 </footer>
 
+<a class="fab-line" id="fabLine" href="https://line.me/ti/p/~boy0039" target="_blank" rel="noopener" aria-label="用 LINE 詢問">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
+  LINE 詢問
+</a>
+
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 // theme
@@ -587,6 +629,17 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
+})();
+// hide floating LINE button while the contact block is on screen
+(function(){
+  var fab = document.getElementById('fabLine'), c = document.getElementById('contact');
+  if (!fab || !c || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ fab.classList.toggle('off', en[0].isIntersecting); }).observe(c);
+})();
+// fold long sections on small screens
+(function(){
+  if (matchMedia('(max-width: 819px)').matches)
+    document.querySelectorAll('details.fold').forEach(function(d){ d.open = false; });
 })();
 </script>
 </body>
