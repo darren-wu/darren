@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1c1b19; --muted:#625f57;
@@ -74,17 +74,21 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .brand .logo-sun{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .brand:hover .logo-sun{transform:translateY(-1.5px) scale(1.06)}
 @media (prefers-reduced-motion: reduce){.brand .logo-sun{transition:none}}
-.brand span{color:var(--muted);font-weight:500;font-size:.56em;margin-left:-.1em;letter-spacing:.04em}
-nav.links{display:none;gap:24px;font-size:15px}
-nav.links a{text-decoration:none;color:var(--muted);position:relative;padding:4px 0}
-nav.links a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--dawn);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-nav.links a:hover:after{transform:scaleX(1)}
-nav.links a:hover{color:var(--text)}
+.brand span{color:var(--muted);font-weight:400;font-size:.56em;margin-left:-.1em;letter-spacing:.04em}
+nav.links{display:none;gap:4px;font-size:15px;align-items:center}
+nav.links a{text-decoration:none;color:var(--text);font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease}
+nav.links a:hover{background:var(--surface);border-color:var(--line);color:var(--accent)}
+nav.links a.on{background:var(--accent-soft);color:var(--accent)}
+nav.links a.hot,nav.mlinks a.hot{position:relative;color:#fff;background:linear-gradient(100deg,#e0863a,#f0a35e);border-color:transparent;box-shadow:0 4px 14px -4px rgba(224,134,58,.6)}
+nav.links a.hot:hover,nav.mlinks a.hot:hover{color:#fff;filter:brightness(1.06);transform:translateY(-1px)}
+a.hot em{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.25);vertical-align:1px}
 @media(min-width:820px){nav.links{display:flex}}
-nav.mlinks{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.mlinks{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 nav.mlinks::-webkit-scrollbar{display:none}
-nav.mlinks a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
-nav.mlinks a:active,nav.mlinks a:hover{color:var(--text);border-color:var(--accent)}
+nav.mlinks a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--text);background:var(--surface);text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+nav.mlinks a:active,nav.mlinks a:hover{color:var(--accent);border-color:var(--accent)}
+nav.mlinks a.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+nav.mlinks a:last-child{margin-right:24px}
 @media(min-width:820px){nav.mlinks{display:none}}
 html{scroll-padding-top:110px}
 @media(min-width:820px){html{scroll-padding-top:72px}}
@@ -115,8 +119,8 @@ html{scroll-padding-top:110px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .cta .btn{padding:13px 24px;font-size:16px}
 /* hero visual: sunrise over ordered rows (晨 = dawn, 序 = order) */
-.hero-art{display:none;position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:end}
-@media(min-width:980px){.hero-art{display:block}}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:end}
+
 .hero-art .sun{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle at 50% 60%,#ffb36b 0%,#f08a4b 30%,#a86ad6 62%,#5562dc 100%);box-shadow:0 30px 80px -20px rgba(240,138,75,.55),0 0 0 1px rgba(255,255,255,.08) inset;animation:sunrise 1.4s cubic-bezier(.2,.7,.2,1) both}
 .hero-art .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);transform:translate(-50%,-50%)}
@@ -129,11 +133,19 @@ html{scroll-padding-top:110px}
 .hero-art .rows span:nth-child(3){width:56%;animation-delay:.7s}
 .hero-art .mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-62%);font-size:clamp(64px,7vw,92px);font-weight:900;color:#fff;line-height:1;text-shadow:0 6px 24px rgba(60,40,120,.35);animation:fadeup 1s .4s both}
 .hero-art .chip{position:absolute;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);font-size:13px;font-weight:700;white-space:nowrap;animation:float 6s ease-in-out infinite}
-.hero-art .chip small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.hero-art .chip small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
 .hero-art .chip.c1{left:-4%;top:14%}
 .hero-art .chip.c2{right:-6%;top:40%;animation-delay:-2s}
 .hero-art .chip.c3{left:2%;top:60%;animation-delay:-4s}
 .hero-art .chip b{color:var(--accent)}
+@media(max-width:979px){
+  .hero{padding-top:44px}
+  .hero-grid{gap:0}
+  .hero .wrap{position:relative}
+  .hero-art{position:absolute;right:-34px;top:-66px;width:170px;z-index:-1;pointer-events:none}
+  .hero-art .chip,.hero-art .mark,.hero-art .rows,.hero-art .ring.r2{display:none}
+  .hero-art .sun{width:62%;box-shadow:0 20px 50px -14px rgba(240,138,75,.5)}
+}
 @keyframes sunrise{from{opacity:0;transform:translate(-50%,-30%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -146,6 +158,11 @@ html{scroll-padding-top:110px}
 @media(max-width:719px){.stat:nth-child(3){border-left:none}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 .stat b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.01em;background:var(--dawn);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
 .stat span{color:var(--muted);font-size:14px}
+.served{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+.served .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--warm)}
+.served ul{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none}
+.served li{font-size:15px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:22px}
+.served li+li:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line);margin-left:-13px;margin-right:-13px}
 
 /* sections */
 main{counter-reset:sec}
@@ -210,6 +227,12 @@ section.band{background:var(--band)}
 /* process */
 .steps{counter-reset:s}
 .step{position:relative}
+.flow{grid-template-columns:1fr;gap:20px}
+@media(min-width:960px){.flow{grid-template-columns:repeat(4,1fr);gap:28px}}
+.flow .step:not(:last-child):after{content:"";position:absolute;background:linear-gradient(90deg,var(--accent),var(--warm));opacity:.55;border-radius:2px}
+@media(min-width:960px){.flow .step:not(:last-child):after{top:38px;right:-29px;width:30px;height:2px}
+  .flow .step:not(:last-child):before{content:"";position:absolute;top:34px;right:-33px;width:6px;height:6px;border-top:2px solid var(--warm);border-right:2px solid var(--warm);transform:rotate(45deg);opacity:.7;z-index:1}}
+@media(max-width:959px){.flow .step:not(:last-child):after{left:38px;bottom:-21px;width:2px;height:20px;background:linear-gradient(var(--accent),var(--warm))}}
 .step .n{font-family:"JetBrains Mono",monospace;font-size:28px;line-height:1;font-weight:500;background:var(--dawn);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;margin-bottom:10px}
 .step h3{margin:4px 0 6px;font-size:18px}
 .step p{margin:0;color:var(--muted);font-size:15px}
@@ -251,11 +274,14 @@ footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center;border
 .story b{font-size:12px;font-weight:700;padding:2px 0;border-radius:6px;text-align:center;background:var(--surface-2);color:var(--muted)}
 .story div.res b{background:var(--accent-soft);color:var(--accent)}
 .story p{margin:0;font-size:15px;color:var(--muted)}
-.story div.res p{color:var(--text);font-weight:500}
+.story div.res p{color:var(--text);font-weight:700}
 .story div.res{padding:10px 12px;margin:2px -12px 0;border-radius:12px;background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
 .case .cat,.proj .cat,.mini .cat{display:inline-flex;align-items:center;gap:6px}
 .case .cat:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .case .tags{margin-top:auto;padding-top:4px}
+.kpi{display:flex;align-items:baseline;gap:10px;padding:2px 0 14px;border-bottom:1px dashed var(--line)}
+.kpi b{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.01em;background:var(--dawn);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font-size:14px;font-weight:700;color:var(--muted)}
 
 /* more works */
 details.more{margin-top:28px}
@@ -287,7 +313,8 @@ details.more[open]>summary:after{content:"－"}
 .note{margin-top:16px;color:var(--muted);font-size:14px}
 
 /* faq */
-.faq{max-width:820px;display:grid;gap:10px}
+.faq{display:grid;gap:10px;align-items:start}
+@media(min-width:900px){.faq{grid-template-columns:1fr 1fr;gap:12px 16px}}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 20px;transition:border-color .25s ease,box-shadow .25s ease}
 .faq details[open]{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:var(--shadow)}
 .faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
@@ -329,7 +356,7 @@ html.js .reveal.in{opacity:1;transform:none}
     <a class="brand" href="#top"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b67e6"/><stop offset="1" stop-color="#3f48c2"/></linearGradient><linearGradient id="lgSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#f07f3c"/></linearGradient><clipPath id="lgClip"><rect width="40" height="24"/></clipPath></defs><rect width="40" height="40" rx="11" fill="url(#lgBg)"/><circle class="logo-sun" cx="20" cy="22" r="9" fill="url(#lgSun)" clip-path="url(#lgClip)"/><rect x="8" y="24.5" width="24" height="2.6" rx="1.3" fill="#fff"/><rect x="11" y="29" width="18" height="2.6" rx="1.3" fill="#fff" opacity=".75"/><rect x="14" y="33.5" width="12" height="2.6" rx="1.3" fill="#fff" opacity=".5"/></svg>晨序 <span>網站系統</span></a>
     <nav class="links" aria-label="主選單">
       <a href="#services">服務項目</a>
-      <a href="#pricing">報價參考</a>
+      <a class="hot" href="#pricing">報價參考<em>免費估價</em></a>
       <a href="#ai">AI 開發</a>
       <a href="#work">代表案例</a>
       <a href="#faq">常見問題</a>
@@ -341,7 +368,7 @@ html.js .reveal.in{opacity:1;transform:none}
   </div>
   <nav class="mlinks" aria-label="快速選單">
     <a href="#services">服務項目</a>
-    <a href="#pricing">報價參考</a>
+    <a class="hot" href="#pricing">報價參考<em>免費估價</em></a>
     <a href="#ai">AI 開發</a>
     <a href="#work">代表案例</a>
     <a href="#faq">常見問題</a>
@@ -356,7 +383,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <div>
       <span class="eyebrow">晨序 網站系統 · PHP 全端系統開發</span>
       <h1>把你的營運流程，<br>做成<em>真正好用</em>的系統。</h1>
-      <p class="lead">我是 Darren，從 2010 年開始寫 PHP，至今為企業、國立大學、教育單位、會員制協會與美業連鎖開發過三十多套正式上線的系統，涵蓋企業管理系統、會員帳務、預約 POS 與電商平台。熟悉台灣在地金流、電子發票、簡訊與 LINE 串接；從需求討論、開發到上線維護都由我親自處理，有問題直接找我就好。</p>
+      <p class="lead">我是 Darren，2010 年起專注 PHP 系統開發，已有三十多套系統正式上線。熟悉台灣金流、電子發票、簡訊與 LINE 串接，從需求、開發到上線維護都由我親自負責。</p>
       <div class="cta">
         <a class="btn primary" href="#contact">免費需求諮詢 →</a>
         <a class="btn ghost" href="#work">看代表案例</a>
@@ -376,6 +403,12 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="stat"><b>30+</b><span>正式上線專案</span></div>
         <div class="stat"><b>15+ 年</b><span>最長客戶合作</span></div>
         <div class="stat"><b>10+</b><span>金流／物流串接</span></div>
+      </div>
+      <div class="served">
+        <span class="lbl">服務過的單位</span>
+        <ul>
+          <li>企業</li><li>國立大學</li><li>教育局</li><li>會員制協會</li><li>美業連鎖</li><li>健康電商</li><li>手遊公司</li><li>門市 SaaS</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -512,6 +545,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">美業 SaaS 平台</div><h3>美髮美容產業雲端管理平台</h3></div><span class="yr">長期維護</span></div>
+          <div class="kpi"><b>4</b><span>品牌站台共用同一核心</span></div>
           <div class="story">
             <div><b>挑戰</b><p>全台美髮沙龍與美容門市需要一套系統同時處理預約、收銀、行銷與多種付款方式，還要支撐多個品牌站台與商城。</p></div>
             <div><b>做法</b><p>以共用核心延伸多品牌，串接綠界、藍新、LINE Pay、TapPay 等金流與電子發票、超商物流；以 AWS SQS 佇列處理大量背景工作，Sentry 即時監控錯誤。</p></div>
@@ -522,6 +556,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">會員帳務</div><h3>協會互助與直銷會員帳務系統</h3></div><span class="yr">2010–至今</span></div>
+          <div class="kpi"><b>15+ 年</b><span>最長系統連續維運</span></div>
           <div class="story">
             <div><b>挑戰</b><p>會員制組織每月要向大量會員收款，銀行扣款檔、回饋檔與帳單若靠人工處理，既耗時又容易出錯；各單位的互助與獎金規則也不盡相同。</p></div>
             <div><b>做法</b><p>自動產生銀行代收與扣款檔，透過 FTP 取回回饋檔自動銷帳；PDF 年費帳單附條碼、簡訊通知；並將互助規則模組化，讓不同單位快速導入。</p></div>
@@ -532,6 +567,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">大專院校</div><h3>國立大學人力網・人事經費系統</h3></div><span class="yr">2017–2021</span></div>
+          <div class="kpi"><b>5 年</b><span>連續承接開發與維護</span></div>
           <div class="story">
             <div><b>挑戰</b><p>教職員額編制、敘薪待遇與經費計算規則繁複，且每年隨法規與待遇表調整，系統必須準確又能持續修改。</p></div>
             <div><b>做法</b><p>將敘薪與經費規則整理為可調整的設定，產出編制與經費報表；新增合聘交通費、新住民語教師等模組，並重整程式寫作規範。</p></div>
@@ -542,6 +578,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">門市營運 SaaS</div><h3>多產業門市預約 POS 系統</h3></div><span class="yr">2023–2025</span></div>
+          <div class="kpi"><b>3+ 產業</b><span>共用同一套 SaaS</span></div>
           <div class="story">
             <div><b>挑戰</b><p>中小型門市的預約、儲值、庫存與員工抽成常分散在紙本與 Excel，月底結算薪資特別費工。</p></div>
             <div><b>做法</b><p>打造多租戶 SaaS：平台總後台、店家後台與顧客端；排班、請假與階梯式業績抽成自動計算薪資，並可用 Excel 一次匯入舊有顧客與商品資料。</p></div>
@@ -552,6 +589,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">手機遊戲後端</div><h3>多人派對手遊 API 與營運後台</h3></div><span class="yr">2024–2026</span></div>
+          <div class="kpi"><b>5+</b><span>核心營運模組</span></div>
           <div class="story">
             <div><b>挑戰</b><p>Unity 手遊需要安全、可擴充的後端，並讓營運與企劃團隊能自行調整數值、活動與商城，不必每次都找工程師。</p></div>
             <div><b>做法</b><p>以 Laravel 建置 JWT 驗證 API，企劃數值表可直接 Excel 匯入；營運後台管理轉蛋、信箱獎勵、兌換碼、月卡與玩家檢舉，並串接綠界／藍新儲值。</p></div>
@@ -562,6 +600,7 @@ html.js .reveal.in{opacity:1;transform:none}
 
         <article class="card case">
           <div class="top"><div><div class="cat">健康電商</div><h3>精準營養問卷推薦電商平台</h3></div><span class="yr">2022–2026</span></div>
+          <div class="kpi"><b>多品牌</b><span>同一架構快速複製</span></div>
           <div class="story">
             <div><b>挑戰</b><p>健康食品品牌希望依消費者的體態與需求推薦商品，而不只是把商品陳列出來。</p></div>
             <div><b>做法</b><p>開發可版本化的問卷引擎與推薦規則，搭配專家與專欄內容導購，整合優惠券與綠界金流訂單。</p></div>
@@ -644,7 +683,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <h2>合作流程</h2>
         <p>透明的報價與里程碑，每個階段都有可以實際操作的成果。</p>
       </div>
-      <div class="grid c2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="grid flow">
         <div class="card step"><div class="n">01</div><h3>需求訪談</h3><p>免費線上會議，了解你的業務流程與痛點。</p></div>
         <div class="card step"><div class="n">02</div><h3>規劃與報價</h3><p>整理功能清單、時程與分期報價，確認後簽約。</p></div>
         <div class="card step"><div class="n">03</div><h3>開發與驗收</h3><p>依里程碑交付測試站，邊做邊調整，確保符合需求。</p></div>
@@ -729,6 +768,18 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var fab = document.getElementById('fabLine'), c = document.getElementById('contact');
   if (!fab || !c || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function(en){ fab.classList.toggle('off', en[0].isIntersecting); }).observe(c);
+})();
+// highlight the nav link of the section on screen
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var links = document.querySelectorAll('nav.links a, nav.mlinks a');
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if (!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['services','pricing','ai','work','faq'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
 })();
 // fold long sections on small screens
 (function(){
