@@ -283,6 +283,20 @@ footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center;border
 .kpi b{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.01em;background:var(--dawn);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kpi span{font-size:14px;font-weight:700;color:var(--muted)}
 
+/* real system screenshots */
+.shots{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:8px}
+@media(min-width:760px){.shots{grid-template-columns:repeat(2,1fr);gap:20px 24px}}
+.shot{margin:0}
+.shot a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
+.shot a:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.shot .bar{display:flex;gap:5px;padding:8px 10px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.shot .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot .bar i:first-child{background:#f08a4b}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.shot figcaption b{color:var(--text);margin-right:8px}
+.shots-note{margin:0 0 28px;font-size:13px;color:var(--muted)}
+
 /* more works */
 details.more{margin-top:28px}
 details.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px}
@@ -541,6 +555,15 @@ html.js .reveal.in{opacity:1;transform:none}
         <h2>代表案例</h2>
         <p>皆為實際上線的商業專案。因保密協議不公開客戶名稱，洽談時可提供系統展示。</p>
       </div>
+      <div class="shots">
+        <figure class="shot"><a href="img/work/beauty.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/beauty.webp" width="1200" height="615" loading="lazy" alt="美業預約平台前台：依類別、縣市、日期搜尋店家"></a><figcaption><b>美業預約平台</b>前台找店家與預約搜尋</figcaption></figure>
+        <figure class="shot"><a href="img/work/assoc.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/assoc.webp" width="1200" height="692" loading="lazy" alt="協會後台管理系統：服務津貼統計報表"></a><figcaption><b>協會帳務系統</b>服務津貼統計報表</figcaption></figure>
+        <figure class="shot"><a href="img/work/corp.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/corp.webp" width="1200" height="702" loading="lazy" alt="精密機械企業形象官網：企業認證與法律顧問頁"></a><figcaption><b>企業形象官網</b>精密機械公司官網・企業認證頁</figcaption></figure>
+        <figure class="shot"><a href="img/work/product.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/product.webp" width="1200" height="698" loading="lazy" alt="材料製造企業產品形象官網"></a><figcaption><b>產品形象官網</b>材料製造公司・產品與方案展示</figcaption></figure>
+        <figure class="shot"><a href="img/work/site-en.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/site-en.webp" width="1200" height="702" loading="lazy" alt="外銷企業英文形象官網首頁"></a><figcaption><b>企業形象官網</b>外銷品牌英文官網・前台</figcaption></figure>
+        <figure class="shot"><a href="img/work/admin.webp" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i></div><img src="img/work/admin.webp" width="1200" height="615" loading="lazy" alt="企業官網後台：員工權限管理"></a><figcaption><b>企業官網後台</b>同一官網的產品、消息與員工權限管理</figcaption></figure>
+      </div>
+      <p class="shots-note">※ 畫面中的客戶名稱、人名、聯絡資訊與金額皆已遮蔽處理，點圖可放大。</p>
       <div class="cases">
 
         <article class="card case">
@@ -752,7 +775,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // reveal on scroll
 (function(){
   if (!('IntersectionObserver' in window)) return;
-  var els = document.querySelectorAll('.sec-head, .card, .tl-item, .faq details, details.more');
+  var els = document.querySelectorAll('.sec-head, .card, .tl-item, .faq details, details.more, .shot');
   document.documentElement.classList.add('js');
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
