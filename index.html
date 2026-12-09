@@ -186,6 +186,12 @@ section.band{background:var(--band)}
 .svc h3{margin:0 0 6px;font-size:19px}
 @media(max-width:639px){.svc{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:20px}.svc .ico{grid-row:span 2;margin:2px 0 0;width:44px;height:44px}.svc h3{font-size:18px;margin-bottom:4px}}
 .svc p{margin:0;color:var(--muted);font-size:15px}
+.svc .more-link{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
+.svc .more-link:hover{text-decoration:underline}
+@media(max-width:639px){.svc .more-link{grid-column:2}}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--accent)}
 
 /* skills */
 .skill-group h3{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:700}
@@ -437,21 +443,25 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
           <h3>企業管理系統</h3>
           <p>依公司流程量身打造：進銷存、訂單、派工、人事薪資、出勤、財務報表與權限角色，多分店管理、Excel 匯入匯出一應俱全。</p>
+          <a class="more-link" href="/services/laravel/">了解 Laravel 客製系統 →</a>
         </div>
         <div class="card svc">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
           <h3>預約／POS／排班系統</h3>
           <p>線上預約、儲值與票券、員工排班、業績抽成與薪資計算，適合美業、汽車美容、寵物等門市。</p>
+          <a class="more-link" href="/services/booking-pos/">了解預約 POS 系統 →</a>
         </div>
         <div class="card svc">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
           <h3>電商與金流串接</h3>
           <p>綠界、藍新、LINE Pay、TapPay、MyPay 等金流，超商物流、電子發票、銀行代收與自動扣款。</p>
+          <a class="more-link" href="/services/payment-integration/">了解金流串接 →</a>
         </div>
         <div class="card svc">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div>
           <h3>App 後端 API</h3>
           <p>RESTful API、JWT 驗證、自動產生 API 文件，支援 iOS／Android App、Vue 前端或第三方系統串接。</p>
+          <a class="more-link" href="/services/laravel/">了解 API 開發 →</a>
         </div>
         <div class="card svc">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
@@ -462,6 +472,7 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
           <h3>舊系統維護與升級</h3>
           <p>接手既有 PHP 專案除錯、加功能、效能優化與資安修補，或逐步翻新到新版 PHP 與 Laravel。</p>
+          <a class="more-link" href="/services/php-maintenance/">了解舊系統接手 →</a>
         </div>
       </div>
     </div>
@@ -507,7 +518,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="price-cta">
         <p>不確定預算或需要哪些功能？<span>告訴我你的需求，我會免費幫你估價與規劃。</span></p>
         <div class="row">
-          <a class="btn primary" href="#contact">免費估價 →</a>
+          <a class="btn primary" href="/quote/">免費估價 →</a>
           <a class="btn ghost" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener">LINE 詢問</a>
         </div>
       </div>
@@ -736,9 +747,10 @@ html.js .reveal.in{opacity:1;transform:none}
     <div class="wrap">
       <div class="contact">
         <h2>有系統想做？聊聊吧。</h2>
-        <p>不論是全新開發、舊系統接手，或只是想評估可行性，都歡迎來信，通常一個工作天內回覆。</p>
+        <p>不論是全新開發、舊系統接手，或只是想評估可行性，都歡迎填寫估價單或來信，通常一個工作天內回覆。</p>
         <div class="row">
-          <a class="btn primary" href="mailto:boy0039@gmail.com">✉ boy0039@gmail.com</a>
+          <a class="btn primary" href="/quote/">填寫免費估價單 →</a>
+          <a class="btn ghost" href="mailto:boy0039@gmail.com">✉ boy0039@gmail.com</a>
           <a class="btn ghost" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener">LINE 官方帳號：@895emuay</a>
         </div>
       </div>
@@ -747,7 +759,16 @@ html.js .reveal.in{opacity:1;transform:none}
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> 晨序 網站系統 · PHP 全端接案</div>
+  <div class="wrap">
+    <nav aria-label="服務">
+      <a href="/services/laravel/">Laravel 系統開發</a>
+      <a href="/services/payment-integration/">金流串接</a>
+      <a href="/services/booking-pos/">預約 POS 系統</a>
+      <a href="/services/php-maintenance/">PHP 舊系統維護</a>
+      <a href="/services/line-integration/">LINE 串接</a>
+      <a href="/quote/">線上估價</a>
+    </nav>
+    © <span id="yr"></span> 晨序 網站系統 · PHP 全端接案</div>
 </footer>
 
 <a class="fab-line" id="fabLine" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener" aria-label="用 LINE 詢問">
