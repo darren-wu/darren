@@ -1,4 +1,4 @@
-// 產生服務落地頁（/services/*/）與估價單（/quote/）。
+// 產生服務落地頁（/services/*/）與 sitemap。
 // 網站本身是靜態 HTML，沒有 build 流程：改完這支檔案的內容後執行
 //   node tools/build-pages.mjs
 // 再把產生的 HTML 一起提交。
@@ -229,7 +229,7 @@ ${extraHead}</head>
       <a href="/#work">代表案例</a>
       <a href="/#faq">常見問題</a>
     </nav>
-    <a class="btn primary sm" href="/quote/">免費估價</a>
+    <a class="btn line sm" href="${LINE_URL}" target="_blank" rel="noopener">LINE 免費諮詢</a>
   </div>
 </header>
 <main>
@@ -240,7 +240,6 @@ ${body}
     <div>© ${new Date().getFullYear()} 晨序 網站系統 · PHP 全端接案</div>
     <nav aria-label="服務">
 ${services.map((s) => `      <a href="/services/${s.slug}/">${s.nav}</a>`).join('\n')}
-      <a href="/quote/">線上估價</a>
     </nav>
   </div>
 </footer>
@@ -255,10 +254,10 @@ function contactBlock(topic) {
   <div class="wrap">
     <div class="contact">
       <h2>想聊聊你的${esc(topic)}需求？</h2>
-      <p>填寫線上估價單，或直接用 LINE 傳訊息，通常一個工作天內回覆。需求諮詢與估價免費。</p>
+      <p>直接用 LINE 傳訊息或來信，通常一個工作天內回覆。需求諮詢與估價免費。</p>
       <div class="row">
-        <a class="btn primary lg" href="/quote/?type=${encodeURIComponent(topic)}">填寫免費估價單 →</a>
-        <a class="btn ghost lg" href="${LINE_URL}" target="_blank" rel="noopener">LINE 直接詢問</a>
+        <a class="btn line lg" href="${LINE_URL}" target="_blank" rel="noopener">${LINE_ICON} LINE 免費諮詢</a>
+        <a class="btn ghost lg" href="mailto:boy0039@gmail.com">✉ boy0039@gmail.com</a>
       </div>
     </div>
   </div>
@@ -292,8 +291,8 @@ function servicePage(s) {
     <h1>${s.h1}</h1>
     <p class="lead">${esc(s.lead)}</p>
     <div class="cta">
-      <a class="btn primary lg" href="/quote/?type=${encodeURIComponent(s.nav)}">免費估價 →</a>
-      <a class="btn line lg" href="${LINE_URL}" target="_blank" rel="noopener">${LINE_ICON} LINE 詢問</a>
+      <a class="btn line lg" href="${LINE_URL}" target="_blank" rel="noopener">${LINE_ICON} LINE 免費諮詢</a>
+      <a class="btn ghost lg" href="/#pricing">看報價參考</a>
     </div>
   </div>
 </div>
@@ -330,7 +329,7 @@ ${s.cases.map(([cat, h, p, res, tags]) => `      <article class="card case"><div
     <div class="sec-head"><div class="k">PRICING</div><h2>費用參考</h2></div>
     <div class="price-box">
       <div><div class="amt">${/\d/.test(s.price.amt) ? 'NT$ ' : ''}<b>${esc(s.price.amt)}</b> ${esc(s.price.unit)}</div><p>${esc(s.price.note)}</p></div>
-      <a class="btn primary" href="/quote/?type=${encodeURIComponent(s.nav)}">取得免費估價 →</a>
+      <a class="btn line" href="${LINE_URL}" target="_blank" rel="noopener">LINE 免費估價 →</a>
     </div>
     <div class="sec-head" style="margin-top:56px"><div class="k">PROCESS</div><h2>合作流程</h2></div>
     <div class="grid c2 steps" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
@@ -360,101 +359,6 @@ ${contactBlock(s.nav)}`;
   return layout({ path, title: s.title, description: s.description, jsonLd, body });
 }
 
-// ---------------------------------------------------------------- 估價單
-function quotePage() {
-  const types = [...services.map((s) => s.nav), '企業管理系統', '形象官網', 'App 後端 API', '其他'];
-  const body = `<div class="phero">
-  <div class="wrap narrow">
-    <div class="crumb"><a href="/">首頁</a> › 線上估價</div>
-    <span class="eyebrow">免費估價・一個工作天內回覆</span>
-    <h1>告訴我你想做什麼，<br><em>我幫你估價與規劃</em>。</h1>
-    <p class="lead">寫得越具體，估價越準確；不確定的地方空著也沒關係，我會再跟你確認。</p>
-  </div>
-</div>
-<section style="padding-top:8px">
-  <div class="wrap narrow">
-    <div class="card" id="quoteCard">
-      <form class="form" id="quoteForm" novalidate>
-        <div class="two">
-          <div class="field"><label for="f-name">怎麼稱呼你<span class="req">*</span></label><input type="text" id="f-name" name="name" maxlength="60" autocomplete="name" required></div>
-          <div class="field"><label for="f-company">公司／店名 <span class="hint">（選填）</span></label><input type="text" id="f-company" name="company" maxlength="80" autocomplete="organization"></div>
-        </div>
-        <div class="field">
-          <label>聯絡方式<span class="req">*</span> <span class="hint">至少填一項</span></label>
-          <div class="two">
-            <input type="text" name="line" maxlength="60" placeholder="LINE ID" aria-label="LINE ID">
-            <input type="tel" name="phone" maxlength="30" placeholder="電話" aria-label="電話" autocomplete="tel">
-          </div>
-          <input type="email" name="email" maxlength="120" placeholder="Email" aria-label="Email" autocomplete="email">
-        </div>
-        <fieldset class="field">
-          <legend>想做的系統<span class="req">*</span> <span class="hint">可複選</span></legend>
-          <div class="chips">
-${types.map((t) => `            <label><input type="checkbox" name="types" value="${esc(t)}">${esc(t)}</label>`).join('\n')}
-          </div>
-        </fieldset>
-        <div class="field"><label for="f-detail">需求說明<span class="req">*</span></label><textarea id="f-detail" name="detail" maxlength="3000" required placeholder="例：美容院兩家分店，想讓客人在 LINE 預約，並自動計算美容師抽成。目前預約用 LINE 一則一則回，抽成用 Excel 算。"></textarea></div>
-        <div class="two">
-          <div class="field"><label for="f-budget">預算範圍</label><select id="f-budget" name="budget"><option value="">還不確定</option><option>NT$ 5 萬以下</option><option>NT$ 5～15 萬</option><option>NT$ 15～30 萬</option><option>NT$ 30 萬以上</option></select></div>
-          <div class="field"><label for="f-when">希望上線時間</label><select id="f-when" name="timeline"><option value="">還不確定</option><option>1 個月內</option><option>1～3 個月</option><option>3～6 個月</option><option>半年以上</option></select></div>
-        </div>
-        <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="msg err" id="formErr" hidden></div>
-        <button class="btn primary lg" type="submit" id="submitBtn">送出估價需求 →</button>
-        <p class="privacy">你填寫的資料只用於回覆這次的詢問，不會提供給第三方。</p>
-      </form>
-      <div class="done" id="doneBox" hidden>
-        <h2>收到了，謝謝你！</h2>
-        <p>我會在一個工作天內用你留下的聯絡方式回覆。<br>想更快聊，也可以直接加 LINE 傳訊息給我。</p>
-        <a class="btn line lg" href="${LINE_URL}" target="_blank" rel="noopener">${LINE_ICON} 加入 LINE 好友</a>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  var form = document.getElementById('quoteForm'), err = document.getElementById('formErr'),
-      btn = document.getElementById('submitBtn'), started = Date.now();
-  // 從服務頁帶入 ?type=，預先勾選對應項目
-  var pre = new URLSearchParams(location.search).get('type');
-  if (pre) form.querySelectorAll('input[name=types]').forEach(function(c){ if (c.value === pre) c.checked = true; });
-  function showErr(m){ err.textContent = m; err.hidden = false; err.scrollIntoView({block:'center', behavior:'smooth'}); }
-  form.addEventListener('submit', function(e){
-    e.preventDefault(); err.hidden = true;
-    var fd = new FormData(form);
-    var data = {
-      name: (fd.get('name')||'').trim(), company: (fd.get('company')||'').trim(),
-      line: (fd.get('line')||'').trim(), phone: (fd.get('phone')||'').trim(), email: (fd.get('email')||'').trim(),
-      types: fd.getAll('types'), detail: (fd.get('detail')||'').trim(),
-      budget: fd.get('budget')||'', timeline: fd.get('timeline')||'',
-      website: fd.get('website')||'', elapsed: Date.now() - started, page: document.referrer || ''
-    };
-    if (!data.name) return showErr('請填寫你的稱呼。');
-    if (!data.line && !data.phone && !data.email) return showErr('請至少留一種聯絡方式（LINE、電話或 Email）。');
-    if (!data.types.length) return showErr('請勾選想做的系統類型。');
-    if (data.detail.length < 10) return showErr('需求說明請再多寫一點（至少 10 個字）。');
-    btn.disabled = true; btn.textContent = '送出中…';
-    fetch('/api/quote', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
-      .then(function(res){
-        if (!res.ok || !res.j.ok) throw new Error(res.j.error || 'send failed');
-        form.hidden = true; document.getElementById('doneBox').hidden = false;
-        document.getElementById('quoteCard').scrollIntoView({block:'start', behavior:'smooth'});
-      })
-      .catch(function(){
-        btn.disabled = false; btn.textContent = '送出估價需求 →';
-        showErr('送出失敗，請稍後再試，或直接用 LINE（@895emuay）或 Email（boy0039@gmail.com）聯絡我。');
-      });
-  });
-})();
-</script>`;
-  return layout({
-    path: '/quote/', title: '免費線上估價｜晨序 網站系統',
-    description: '填寫需求就能取得免費估價：客製系統、Laravel 外包、金流串接、預約 POS、舊系統維護與 LINE 串接，一個工作天內回覆。',
-    body,
-  });
-}
-
 // ---------------------------------------------------------------- 輸出
 function out(rel, html) {
   const file = join(ROOT, rel);
@@ -463,11 +367,10 @@ function out(rel, html) {
   console.log('wrote', rel);
 }
 for (const s of services) out(`services/${s.slug}/index.html`, servicePage(s));
-out('quote/index.html', quotePage());
 
-// sitemap：首頁 + 服務頁 + 估價單（/line/ 是轉址頁，不收錄）
+// sitemap：首頁 + 服務頁（/line/ 是轉址頁，不收錄）
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', ...services.map((s) => `/services/${s.slug}/`), '/quote/'];
+const urls = ['/', ...services.map((s) => `/services/${s.slug}/`)];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}

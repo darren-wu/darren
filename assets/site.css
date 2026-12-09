@@ -1,4 +1,4 @@
-/* 晨序 網站系統：服務頁與估價單共用樣式（首頁樣式仍內嵌在 index.html） */
+/* 晨序 網站系統：服務頁共用樣式（首頁樣式仍內嵌在 index.html） */
 :root{
   --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1c1b19; --muted:#625f57;
   --line:#dedad0; --accent:#4f5bd5; --accent-ink:#ffffff; --accent-soft:#e6e8fb; --warm:#d9772b;
@@ -120,28 +120,6 @@ section.band{background:var(--band)}
 .contact .btn.primary{background:#f4f3ef;color:#14151b}
 .contact .btn.ghost{background:transparent;color:#f4f3ef;border-color:rgba(244,243,239,.35)}
 
-/* form */
-.form{display:grid;gap:18px}
-.field{display:grid;gap:6px}
-.field label,.field legend{font-weight:700;font-size:15px}
-.field .hint{font-size:13px;color:var(--muted);font-weight:400}
-.req{color:var(--danger);margin-left:2px}
-.form input[type=text],.form input[type=email],.form input[type=tel],.form select,.form textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
-.form textarea{min-height:140px;resize:vertical}
-.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px;border-color:var(--accent)}
-.form .two{display:grid;gap:18px}
-@media(min-width:640px){.form .two{grid-template-columns:1fr 1fr}}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:400;font-size:15px;cursor:pointer}
-.chips input{accent-color:var(--accent)}
-.chips label:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-.msg{padding:14px 16px;border-radius:12px;font-size:15px}
-.msg.err{background:color-mix(in srgb,var(--danger) 12%,var(--surface));color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 35%,var(--line))}
-.done{text-align:center;padding:40px 24px}
-.done h2{margin:0 0 8px}
-.done p{color:var(--muted);margin:0 0 22px}
 .privacy{font-size:13px;color:var(--muted);margin:0}
 
 footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
