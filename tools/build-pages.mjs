@@ -153,7 +153,7 @@ const services = [
   {
     slug: 'line-integration',
     nav: 'LINE 串接',
-    title: 'LINE 官方帳號串接開發｜Messaging API、LINE Login、LIFF、LINE Pay｜晨序 網站系統',
+    title: 'LINE 官方帳號串接開發｜LIFF、LINE Pay｜晨序 網站系統',
     description: '把 LINE 官方帳號接上你的系統：Messaging API 自動通知、LINE Login 會員登入、LIFF 預約與表單、LINE Pay 付款，讓客人不用下載 App 就能完成服務。',
     eyebrow: 'LINE 官方帳號・API 串接',
     h1: '讓 LINE 官方帳號<br><em>接上你的系統</em>。',
@@ -232,7 +232,7 @@ ${extraHead}</head>
       <a href="/articles/">專欄文章</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
-      <button class="theme-toggle" id="themeBtn" aria-label="切換深淺色">◐</button>
+      <button class="theme-toggle" id="themeBtn" aria-label="切換深淺色"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
       <a class="btn primary sm" href="/#contact">洽談專案</a>
     </div>
   </div>
@@ -249,15 +249,16 @@ ${extraHead}</head>
 ${body}
 </main>
 <footer>
-  <div class="wrap cols">
-    <div>© ${new Date().getFullYear()} 晨序 網站系統 · PHP 全端接案</div>
+  <div class="wrap">
     <nav aria-label="服務">
 ${services.map((s) => `      <a href="/services/${s.slug}/">${s.nav}</a>`).join('\n')}
+      <a href="/articles/">專欄文章</a>
     </nav>
-  </div>
+    © <span id="yr">${new Date().getFullYear()}</span> 晨序 網站系統 · PHP 全端接案</div>
 </footer>
 <a class="fab-line" href="${LINE_URL}" target="_blank" rel="noopener" aria-label="用 LINE 詢問">${LINE_ICON} LINE 詢問</a>
 <script>
+document.getElementById('yr').textContent = new Date().getFullYear();
 // theme（與首頁相同）
 (function(){
   var root = document.documentElement, btn = document.getElementById('themeBtn');
@@ -280,7 +281,7 @@ function contactBlock(topic) {
   return `<section>
   <div class="wrap">
     <div class="contact">
-      <h2>想聊聊你的${esc(topic)}需求？</h2>
+      <h2>想聊聊你的${/^[A-Za-z]/.test(topic) ? ' ' : ''}${esc(topic)}需求？</h2>
       <p>直接用 LINE 傳訊息或來信，通常一個工作天內回覆。需求諮詢與估價免費。</p>
       <div class="row">
         <a class="btn line lg" href="${LINE_URL}" target="_blank" rel="noopener">${LINE_ICON} LINE 免費諮詢</a>

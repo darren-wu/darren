@@ -10,37 +10,47 @@
 <meta name="theme-color" content="#4f5bd5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f7f6f2;--surface:#fff;--text:#1c1b19;--muted:#625f57;--line:#dedad0;--accent:#4f5bd5;--accent-ink:#fff;--accent-soft:#e6e8fb}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#121316;--surface:#1b1c21;--text:#ecebe7;--muted:#a3a19a;--line:#2f313a;--accent:#8b93ff;--accent-ink:#121316;--accent-soft:#272a45}
-}
-:root[data-theme="dark"]{--bg:#121316;--surface:#1b1c21;--text:#ecebe7;--muted:#a3a19a;--line:#2f313a;--accent:#8b93ff;--accent-ink:#121316;--accent-soft:#272a45}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-header{border-bottom:1px solid var(--line)}
-header .wrap{height:60px;display:flex;align-items:center}
-.wrap{max-width:1120px;width:100%;margin:0 auto;padding:0 16px}
-@media(min-width:720px){.wrap{padding:0 32px}}
-.brand{font-weight:900;letter-spacing:.02em;text-decoration:none;font-size:1.55rem;line-height:1;white-space:nowrap;color:inherit}
-.brand span{color:var(--muted);font-weight:500;font-size:.56em;margin-left:.3em;letter-spacing:.04em}
-main{flex:1;display:grid;place-items:center;padding:64px 0}
-.box{text-align:center;max-width:520px}
-.code{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:16px}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 12px;font-weight:900}
-p{color:var(--muted);margin:0 0 28px}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.btn.ghost{border-color:var(--line);background:var(--surface);color:var(--text)}
-footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s)}catch(e){}</script>
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+main.nf{flex:1;display:grid;place-items:center;padding:72px 0}
+.nf .box{text-align:center;max-width:520px}
+.nf .code{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.nf h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:0 0 12px;font-weight:900}
+.nf p{color:var(--muted);margin:0 0 28px}
+.nf .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:819px){footer{padding-bottom:36px}}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">晨序 <span>網站系統</span></a></div></header>
-<main>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b67e6"/><stop offset="1" stop-color="#3f48c2"/></linearGradient><linearGradient id="lgSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#f07f3c"/></linearGradient><clipPath id="lgClip"><rect width="40" height="24"/></clipPath></defs><rect width="40" height="40" rx="11" fill="url(#lgBg)"/><circle class="logo-sun" cx="20" cy="22" r="9" fill="url(#lgSun)" clip-path="url(#lgClip)"/><rect x="8" y="24.5" width="24" height="2.6" rx="1.3" fill="#fff"/><rect x="11" y="29" width="18" height="2.6" rx="1.3" fill="#fff" opacity=".75"/><rect x="14" y="33.5" width="12" height="2.6" rx="1.3" fill="#fff" opacity=".5"/></svg>晨序 <span>網站系統</span></a>
+    <nav class="links" aria-label="主選單">
+      <a href="/#services">服務項目</a>
+      <a href="/#pricing">報價參考</a>
+      <a href="/#ai">AI 開發</a>
+      <a href="/#work">代表案例</a>
+      <a href="/#faq">常見問題</a>
+      <a href="/articles/">專欄文章</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="theme-toggle" id="themeBtn" aria-label="切換深淺色"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="btn primary sm" href="/#contact">洽談專案</a>
+    </div>
+  </div>
+  <nav class="mlinks" aria-label="快速選單">
+    <a href="/#services">服務項目</a>
+    <a href="/#pricing">報價參考</a>
+    <a href="/#ai">AI 開發</a>
+    <a href="/#work">代表案例</a>
+    <a href="/#faq">常見問題</a>
+    <a href="/articles/">專欄文章</a>
+  </nav>
+</header>
+<main class="nf">
   <div class="wrap box">
     <span class="code">404</span>
     <h1>找不到這個頁面</h1>
@@ -51,6 +61,32 @@ footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center}
     </div>
   </div>
 </main>
-<footer><div class="wrap">© 晨序 網站系統 · PHP 全端接案</div></footer>
+<footer>
+  <div class="wrap">
+    <nav aria-label="服務">
+      <a href="/services/laravel/">Laravel 系統開發</a>
+      <a href="/services/payment-integration/">金流串接</a>
+      <a href="/services/booking-pos/">預約 POS 系統</a>
+      <a href="/services/php-maintenance/">PHP 舊系統維護</a>
+      <a href="/services/line-integration/">LINE 串接</a>
+      <a href="/articles/">專欄文章</a>
+    </nav>
+    © <span id="yr">2026</span> 晨序 網站系統 · PHP 全端接案</div>
+</footer>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+// theme（與首頁相同）
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
