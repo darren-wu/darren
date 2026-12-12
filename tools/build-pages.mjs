@@ -370,7 +370,7 @@ for (const s of services) out(`services/${s.slug}/index.html`, servicePage(s));
 
 // sitemap：首頁 + 文章頁 + 服務頁（/line/ 是轉址頁，不收錄）
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/why-traditional-industry-needs-website/', '/corporate-website-pricing/', '/articles/', ...services.map((s) => `/services/${s.slug}/`)];
+const urls = ['/', '/why-traditional-industry-needs-website/', '/corporate-website-pricing/', '/corporate-website-process/', '/articles/', ...services.map((s) => `/services/${s.slug}/`)];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
