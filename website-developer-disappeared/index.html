@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網站工程師失聯怎麼辦？舊網站接手前要拿回的 7 樣東西｜晨序 網站系統</title>
+<meta name="description" content="網站工程師失聯、外包商不回訊息，先別急著重做。網域、DNS、主機、原始碼、資料庫、第三方帳號、合約文件，7 樣東西照順序拿回來，附自我檢查表與拿不到時的處理方式。">
+<meta name="keywords" content="網站工程師失聯, 網站接手, 舊網站維護, 外包商失聯">
+<link rel="canonical" href="https://chenxu.jengi.tw/website-developer-disappeared/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chenxu.jengi.tw/website-developer-disappeared/">
+<meta property="og:site_name" content="晨序 網站系統">
+<meta property="og:title" content="網站工程師失聯怎麼辦？舊網站接手前要拿回的 7 樣東西">
+<meta property="og:description" content="網站工程師失聯、外包商不回訊息，先別急著重做。網域、DNS、主機、原始碼、資料庫、第三方帳號、合約文件，7 樣東西照順序拿回來，附自我檢查表與拿不到時的處理方式。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://chenxu.jengi.tw/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#4f5bd5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"網站工程師失聯怎麼辦？舊網站接手前要拿回的 7 樣東西","description":"網站工程師失聯、外包商不回訊息，先別急著重做。網域、DNS、主機、原始碼、資料庫、第三方帳號、合約文件，7 樣東西照順序拿回來，附自我檢查表與拿不到時的處理方式。","author":{"@type":"Person","name":"Darren","url":"https://chenxu.jengi.tw/"},"image":"https://chenxu.jengi.tw/img/og-image.png","publisher":{"@type":"Organization","name":"晨序 網站系統","url":"https://chenxu.jengi.tw/","logo":{"@type":"ImageObject","url":"https://chenxu.jengi.tw/img/icon-512.png"}},"datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":"https://chenxu.jengi.tw/website-developer-disappeared/","keywords":"網站工程師失聯, 網站接手, 舊網站維護, 外包商失聯"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://chenxu.jengi.tw/"},{"@type":"ListItem","position":2,"name":"專欄文章","item":"https://chenxu.jengi.tw/articles/"},{"@type":"ListItem","position":3,"name":"網站工程師失聯怎麼辦","item":"https://chenxu.jengi.tw/website-developer-disappeared/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"只剩網址，其他什麼都沒有，還救得回來嗎？","acceptedAnswer":{"@type":"Answer","text":"要看主機還在不在。網站還開得起來，就代表程式和資料庫還在某台主機上，先找出主機商並用公司名義申請取回。如果主機已經關閉又沒有備份，通常只能重做，但網域仍然值得先保住。"}},{"@type":"Question","name":"接手前需要先把網站關掉嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。網站還能運作時，先備份、先確認帳號，再處理問題。除非已經被植入惡意程式或有資料外洩的疑慮，才需要先暫停對外服務。"}},{"@type":"Question","name":"沒有文件、沒有原始碼說明也能接嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。會先閱讀程式與資料庫，整理出系統架構與風險清單，必要時補上基本文件，讓之後的維護不再依賴特定人。"}},{"@type":"Question","name":"一定要整個重做嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。多數情況先修補與穩定現有系統，再依預算逐步把重要模組翻新，避免一次重寫的風險。"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s)}catch(e){}</script>
+<style>
+/* 文章內文排版（沿用本站配色與字體） */
+.article h2{font-size:clamp(22px,3.2vw,28px);margin:52px 0 14px;line-height:1.35}
+.article h2 .no{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.72em;color:var(--accent);margin-right:10px}
+.article p{margin:0 0 16px}
+.article .meta{font-size:14px;color:var(--muted);margin:0 0 8px}
+.article .tbl{overflow-x:auto;margin:8px 0 20px}
+.article table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top}
+.article th{color:var(--muted);font-size:13px;white-space:nowrap}
+.article td:first-child{font-weight:700;white-space:nowrap}
+.article ol.factors{margin:0 0 16px;padding-left:22px}
+.article ol.factors li{margin:0 0 12px;line-height:1.7}
+.article ol.factors li b{margin-right:4px}
+.article ul:not(.checks){margin:0 0 16px;padding-left:22px}
+.article ul:not(.checks) li{margin:0 0 10px}
+.check-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);margin:20px 0}
+.check-box h3{margin:0 0 12px;font-size:17px}
+.check-box .checks li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b67e6"/><stop offset="1" stop-color="#3f48c2"/></linearGradient><linearGradient id="lgSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#f07f3c"/></linearGradient><clipPath id="lgClip"><rect width="40" height="24"/></clipPath></defs><rect width="40" height="40" rx="11" fill="url(#lgBg)"/><circle class="logo-sun" cx="20" cy="22" r="9" fill="url(#lgSun)" clip-path="url(#lgClip)"/><rect x="8" y="24.5" width="24" height="2.6" rx="1.3" fill="#fff"/><rect x="11" y="29" width="18" height="2.6" rx="1.3" fill="#fff" opacity=".75"/><rect x="14" y="33.5" width="12" height="2.6" rx="1.3" fill="#fff" opacity=".5"/></svg>晨序 <span>網站系統</span></a>
+    <nav class="links" aria-label="主選單">
+      <a href="/#services">服務項目</a>
+      <a href="/#pricing">報價參考</a>
+      <a href="/#ai">AI 開發</a>
+      <a href="/#work">代表案例</a>
+      <a href="/#faq">常見問題</a>
+      <a class="on" href="/articles/" aria-current="page">專欄文章</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="theme-toggle" id="themeBtn" aria-label="切換深淺色"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+      <a class="btn primary sm" href="/#contact">洽談專案</a>
+    </div>
+  </div>
+  <nav class="mlinks" aria-label="快速選單">
+    <a href="/#services">服務項目</a>
+    <a href="/#pricing">報價參考</a>
+    <a href="/#ai">AI 開發</a>
+    <a href="/#work">代表案例</a>
+    <a href="/#faq">常見問題</a>
+    <a class="on" href="/articles/" aria-current="page">專欄文章</a>
+  </nav>
+</header>
+<main>
+<div class="phero">
+  <div class="wrap">
+    <div class="crumb"><a href="/">首頁</a> › <a href="/articles/">專欄文章</a> › 網站工程師失聯怎麼辦</div>
+    <span class="eyebrow">專欄文章 · 舊系統維護</span>
+    <h1>網站工程師失聯怎麼辦？<br><em>舊網站接手前要拿回的 7 樣東西</em></h1>
+    <p class="lead">訊息已讀不回、電話沒人接，網站卻剛好出問題。這時候先別急著找人重做：只要把 7 樣東西拿回來，多數舊網站都還能繼續用，也比較容易找到人接手。</p>
+    <p class="meta">作者 Darren · 2027 年 1 月 1 日 · 舊系統維護</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap narrow">
+    <article class="article">
+      <h2 style="margin-top:0">先做這 3 件事，不要讓狀況變更糟</h2>
+      <ol class="factors">
+        <li><b>不要停掉任何付款。</b>網域和主機可能正從某張信用卡或某個帳號自動扣款，先查清楚再動。</li>
+        <li><b>不要急著改程式或升級主機。</b>還沒有備份之前，任何修改都可能回不去。</li>
+        <li><b>把往來紀錄留下來。</b>合約、報價單、匯款紀錄、發票、LINE 對話和 Email，之後向網域商或主機商證明身分時都用得到。</li>
+      </ol>
+      <p>接著照下面的順序處理。越前面的越急，因為網域一旦過期被別人註冊走，後面的東西拿回來也沒有網址可用。</p>
+
+      <h2><span class="no">01</span>網域：最優先，先確認登記在誰名下</h2>
+      <p>網域就是你的網址。先查兩件事：<b>登記人是誰</b>、<b>哪一天到期</b>。用 WHOIS 查詢就能看到註冊商和到期日，.tw 網域可以在 <a href="https://www.twnic.tw/" target="_blank" rel="noopener">TWNIC 首頁</a>查。</p>
+      <ul>
+        <li><b>登記在公司名下</b>：聯絡註冊商，用公司名義申請重設密碼，並把聯絡信箱改成公司自己的。</li>
+        <li><b>登記在工程師或外包商名下</b>：需要對方配合移轉，所以還聯絡得上時，第一件事就是談這個。</li>
+      </ul>
+      <p>到期日要特別注意。依 TWNIC 的<a href="https://www.twnic.tw/dnservice/policy/contents.php?id=5&amp;lang=zh-tw" target="_blank" rel="noopener">業務規章</a>，.tw 網域到期沒續費會先停用 30 天，再不補繳就會釋出，任何人都能申請。到期前 90 天會寄 Email 通知，但如果留的是工程師的信箱，你不會收到。</p>
+      <p>.com 這類國際網域要換註冊商時，需要一組移轉授權碼（Auth-Code）。<a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en" target="_blank" rel="noopener">ICANN 規定</a>，登記人提出申請後，註冊商必須在 5 天內提供。</p>
+
+      <h2><span class="no">02</span>DNS 管理權：決定網址連到哪裡</h2>
+      <p>DNS 是一張對照表，決定網址要連到哪台主機、公司信箱的信要送去哪裡。它不一定和網域放在同一個地方，很多工程師會另外放在 Cloudflare 之類的服務，用的又是自己的帳號。</p>
+      <p>拿到網域管理權之後，就可以把 DNS 改到自己的帳號。但<b>搬之前一定要先抄下所有現有紀錄</b>，尤其是信箱用的 MX 紀錄。漏了這一筆，網站沒事，公司卻會突然收不到信。</p>
+
+      <h2><span class="no">03</span>主機帳號：網站實際放的地方</h2>
+      <p>從帳單找最快：查信用卡明細、發票和 Email，看每月或每年付錢給哪一家主機商。找到後用公司名義聯絡客服，說明原承辦人已失聯，詢問需要哪些文件才能取回帳號。</p>
+      <p>要拿的是<b>主機商的後台帳號</b>，不只是網站的管理員密碼。如果網站放在外包商自己的主機上，和其他客戶共用，對方通常無法把整台交給你，這時請對方匯出程式和資料庫即可。</p>
+
+      <h2><span class="no">04</span>原始碼：要完整的，不是只有畫面</h2>
+      <p>從瀏覽器另存下來的網頁只有外觀，沒有背後的功能。要拿的是主機上的<b>整個程式資料夾</b>，包含設定檔和客戶上傳的圖片、附件。如果對方有用 GitHub 或 GitLab 保管程式，也請他把專案移轉過來。</p>
+      <p>這裡有一個常見誤會：付了錢，不代表著作權就是你的。依<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017" target="_blank" rel="noopener">著作權法第 12 條</a>，出資請外面的人開發，合約沒寫著作財產權歸誰時，權利歸受聘人，出資的一方則可以利用該著作。所以接手前先翻出合約看這一條；遇到爭議，或想把系統轉賣、授權給別人用，請先問過律師。</p>
+
+      <h2><span class="no">05</span>資料庫：你真正的資產</h2>
+      <p>會員、訂單、商品、文章都在資料庫裡。程式壞了可以重寫，資料沒了就是沒了。拿到主機權限後，<b>第一個動作就是匯出一份完整備份</b>，下載到公司自己的電腦，不要只留在同一台主機上。</p>
+      <p>資料庫裡通常有客戶個資，備份檔要設密碼保管，也不要直接用 LINE 傳來傳去。</p>
+
+      <h2><span class="no">06</span>第三方服務帳號：最容易漏掉的一項</h2>
+      <p>網站搬好了，結帳卻失敗、通知也發不出去，多半是這些帳號沒有一起交接：</p>
+      <ul>
+        <li><b>收款</b>：綠界、藍新、LINE Pay 等金流的商店後台與串接金鑰</li>
+        <li><b>通知</b>：LINE 官方帳號、簡訊平台、寄信服務</li>
+        <li><b>發票與物流</b>：電子發票加值中心、超商取貨</li>
+        <li><b>流量與廣告</b>：Google Analytics、Search Console、Google 商家、Meta 廣告帳號</li>
+      </ul>
+      <p>確認每個帳號的登記單位是公司、收款帳戶是公司的戶頭。取回後請更換密碼並重新產生金鑰，再移除舊的管理員。更換金鑰時要同步更新網站設定，最好和接手的工程師一起做，避免中途收不了款。</p>
+
+      <h2><span class="no">07</span>合約與文件：讓下一個人看得懂</h2>
+      <p>合約、報價單、功能清單、操作手冊，有什麼就收什麼。都沒有也沒關係，自己寫一頁就很有用：<b>網站有哪些功能、每天誰在用、現在哪裡壞掉、哪個功能絕對不能停</b>。接手的人看到這一頁，評估會快很多，報價也會比較準。</p>
+
+      <h2>接手前自我檢查表</h2>
+      <div class="tbl" tabindex="0" role="region" aria-label="接手前自我檢查表">
+        <table>
+          <thead><tr><th>項目</th><th>怎樣才算拿到</th><th>拿不到會怎樣</th></tr></thead>
+          <tbody>
+            <tr><td>1. 網域</td><td>登記人是公司，能自己登入續費</td><td>過期後網址可能被別人註冊</td></tr>
+            <tr><td>2. DNS</td><td>能自己修改，已抄下全部紀錄</td><td>無法搬家，信箱可能中斷</td></tr>
+            <tr><td>3. 主機</td><td>有主機商後台帳號，知道每期費用</td><td>停租就整站消失</td></tr>
+            <tr><td>4. 原始碼</td><td>完整程式資料夾，含設定檔與附件</td><td>只能看，不能改</td></tr>
+            <tr><td>5. 資料庫</td><td>有一份備份在公司手上</td><td>會員與訂單資料無法復原</td></tr>
+            <tr><td>6. 第三方帳號</td><td>登記單位與收款戶頭都是公司</td><td>結帳、通知、發票失效</td></tr>
+            <tr><td>7. 合約文件</td><td>知道著作權歸屬與功能範圍</td><td>評估變慢，容易有爭議</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>對方真的找不到了，怎麼辦？</h2>
+      <p>先寄一封正式的 Email，必要時再寄存證信函，列出要交接的項目和期限，留下紀錄。同時直接找網域商和主機商，準備公司登記資料、付款證明與合約，走他們的帳號取回程序。</p>
+      <p>不要找人硬破解密碼。除了可能觸法，也容易把還在運作的網站弄壞。</p>
+      <p>實在拿不回程式，也還有路可走：只要網站還開著，文字和圖片就能整理出來重建。形象官網重做的費用通常不高，可以參考<a href="/corporate-website-pricing/">形象官網製作費用多少才合理</a>；有會員和訂單的系統，就要先想辦法救資料庫。</p>
+
+      <h2>東西拿回來之後，先健檢再決定要不要重做</h2>
+      <p>接手的人第一步應該是看現況，不是直接勸你重寫。至少要看這幾項：</p>
+      <div class="check-box">
+        <ul class="checks">
+          <li><b>PHP 版本還有沒有官方更新</b>：以 2027 年 1 月來說，<a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">PHP 官方</a>仍提供安全更新的是 8.3 以上，更舊的版本發現漏洞也不會再修。</li>
+          <li><b>有沒有資安漏洞</b>：SQL Injection、XSS、權限控管，以及是否已經被植入惡意程式。</li>
+          <li><b>備份能不能還原</b>：有備份檔不等於救得回來，要實際還原一次才算數。</li>
+          <li><b>舊帳號清乾淨了沒</b>：前任工程師的主機、後台、資料庫帳號都要停用。</li>
+        </ul>
+      </div>
+      <p>看完再決定要維持、修補，還是逐步翻新。能修的先修，通常比整個打掉便宜，也比較不影響生意。我自己維護最久的一套系統從 2010 年用到現在，已經超過 15 年。</p>
+
+      <h2>下次怎麼避免？</h2>
+      <p>記住一個原則：<b>帳號用公司的名義申請，工程師只拿到使用權限</b>。網域、主機、金流都用公司信箱註冊、公司付款，再把工程師加為協作者。合約裡寫清楚原始碼怎麼交付、著作權歸誰、合作結束時要交接哪些項目。這樣不管以後換誰維護，網站都還是你的。</p>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><div class="k">PRICING</div><h2>舊網站沒人顧？我來接手</h2></div>
+    <div class="price-box">
+      <div><div class="amt">月維護 NT$ <b>500</b> 起／月</div><p>含主機與 SSL 管理、定期備份、安全更新與小幅調整；單次除錯與功能開發會先評估並另行報價，諮詢估價免費。</p></div>
+      <a class="btn line" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener">LINE 免費估價 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <div class="sec-head"><div class="k">FAQ</div><h2>常見問題</h2></div>
+    <div class="faq">
+      <details><summary>只剩網址，其他什麼都沒有，還救得回來嗎？</summary><p>要看主機還在不在。網站還開得起來，就代表程式和資料庫還在某台主機上，先找出主機商並用公司名義申請取回。如果主機已經關閉又沒有備份，通常只能重做，但網域仍然值得先保住。</p></details>
+      <details><summary>接手前需要先把網站關掉嗎？</summary><p>不需要。網站還能運作時，先備份、先確認帳號，再處理問題。除非已經被植入惡意程式或有資料外洩的疑慮，才需要先暫停對外服務。</p></details>
+      <details><summary>沒有文件、沒有原始碼說明也能接嗎？</summary><p>可以。會先閱讀程式與資料庫，整理出系統架構與風險清單，必要時補上基本文件，讓之後的維護不再依賴特定人。</p></details>
+      <details><summary>一定要整個重做嗎？</summary><p>不一定。多數情況先修補與穩定現有系統，再依預算逐步把重要模組翻新，避免一次重寫的風險。</p></details>
+    </div>
+    <div class="sec-head" style="margin:48px 0 16px"><h2 style="font-size:20px">相關連結</h2></div>
+    <div class="related">
+      <a href="/services/php-maintenance/">PHP 舊系統維護服務</a>
+      <a href="/services/laravel/">Laravel 系統開發</a>
+      <a href="/corporate-website-pricing/">形象官網製作費用多少才合理？</a>
+      <a href="/articles/">專欄文章列表</a>
+      <a href="/">回首頁</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <h2>工程師不見了？先把狀況傳給我看</h2>
+      <p>我是 Darren，2010 年起專注 PHP 系統開發，Laravel、CakePHP、原生 PHP 都能接手。告訴我網址、目前的問題，以及上面 7 樣東西你手上有哪幾樣，我先幫你評估能不能救、要花多少，合適再做。</p>
+      <div class="row">
+        <a class="btn line lg" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg> LINE 免費諮詢</a>
+        <a class="btn ghost lg" href="mailto:boy0039@gmail.com">✉ boy0039@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <nav aria-label="服務">
+      <a href="/services/laravel/">Laravel 系統開發</a>
+      <a href="/services/payment-integration/">金流串接</a>
+      <a href="/services/booking-pos/">預約 POS 系統</a>
+      <a href="/services/php-maintenance/">PHP 舊系統維護</a>
+      <a href="/services/line-integration/">LINE 串接</a>
+      <a href="/articles/">專欄文章</a>
+    </nav>
+    © <span id="yr">2027</span> 晨序 網站系統 · PHP 全端接案</div>
+</footer>
+<a class="fab-line" href="https://line.me/R/ti/p/@895emuay" target="_blank" rel="noopener" aria-label="用 LINE 詢問"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg> LINE 詢問</a>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+// theme（與首頁相同）
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
